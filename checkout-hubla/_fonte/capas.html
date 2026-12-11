@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Capas do checkout · Studio Machine</title>
+<style>
+@font-face{font-family:P;src:url(fonts/polysans-400.woff2);font-weight:400}
+@font-face{font-family:P;src:url(fonts/polysans-600.woff2);font-weight:600}
+@font-face{font-family:P;src:url(fonts/polysans-800.woff2);font-weight:800}
+:root{--noite:#1f0c33;--fundo:#12071f;--limao:#D4FF3A;--papel:#faf5ff;--mudo:rgba(250,245,255,.62);--fio:rgba(250,245,255,.14);--mono:"SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#555;font-family:P,sans-serif;color:var(--papel);-webkit-font-smoothing:antialiased;padding:40px;display:flex;flex-direction:column;gap:40px;align-items:flex-start}
+.ab{position:relative;overflow:hidden;background:var(--fundo);flex:none}
+.ab img{display:block}
+.arte{position:absolute;max-width:none}
+.grao::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.rot{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mudo)}
+.rot b{color:var(--limao);font-weight:600}
+h1,h2{font-weight:800;letter-spacing:-.04em;line-height:.98}
+h1 span,h2 span{display:block}
+.apaga{color:rgba(250,245,255,.5)}
+.logo-h{height:38px;width:auto}
+.fio-h{height:1px;background:var(--fio)}
+
+/* ===== A · banner desktop, tela cheia (1920 x 340) ===== */
+#banner-tela{width:1920px;height:340px}
+#banner-tela .arte{height:452px;top:-86px;left:478px;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 72%,transparent 100%)}
+#banner-tela{background:radial-gradient(60% 120% at 78% 30%,#2a1046 0,var(--fundo) 70%)}
+#banner-tela .txt{position:absolute;left:432px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+#banner-tela .logo-h{height:48px}
+#banner-tela h1{font-size:44px}
+#banner-tela .cauda{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent 18%,#F4FFB8 40%,#D4FF3A 55%,#4FD36B 70%,transparent 85%);opacity:.85}
+
+/* ===== B · banner desktop, ajuste ao conteúdo com lateral (937 x 340) ===== */
+#banner-ajuste{width:937px;height:340px}
+#banner-ajuste .arte{height:452px;top:-86px;left:-118px}
+#banner-ajuste .esc{position:absolute;inset:0;background:linear-gradient(90deg,var(--fundo) 0,rgba(18,7,31,.94) 30%,rgba(18,7,31,.25) 52%,transparent 64%)}
+#banner-ajuste .txt{position:absolute;left:44px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+#banner-ajuste h1{font-size:40px}
+#banner-ajuste .logo-h{height:44px}
+
+/* ===== C · banner mobile (430 x 340) ===== */
+#banner-mob{width:430px;height:340px}
+#banner-mob .arte{width:470px;top:-325px;left:-20px}
+#banner-mob .esc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,7,31,.92) 0,rgba(18,7,31,.25) 26%,transparent 42%,transparent 66%,rgba(18,7,31,.9) 86%,var(--fundo) 100%)}
+#banner-mob .logo-h{position:absolute;left:22px;top:18px;height:40px}
+#banner-mob h1{position:absolute;left:24px;right:24px;bottom:22px;font-size:25px;letter-spacing:-.035em}
+
+/* ===== D · imagem lateral desktop (340 x 960) ===== */
+#lateral-desk{width:340px;height:960px}
+#lateral-desk .arte{width:420px;left:-40px;top:96px}
+#lateral-desk .esc{position:absolute;inset:0;background:linear-gradient(180deg,var(--fundo) 0,var(--fundo) 14%,rgba(18,7,31,.35) 24%,transparent 32%,transparent 58%,rgba(18,7,31,.86) 67%,var(--fundo) 72%)}
+#lateral-desk .topo{position:absolute;left:24px;right:24px;top:30px;display:grid;gap:20px;justify-items:start}
+#lateral-desk .logo-h{height:42px;align-self:flex-start}
+#lateral-desk h2{font-size:34px}
+.canais{position:absolute;left:24px;right:24px;display:grid}
+.canal{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--fio)}
+.canal img{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.06);padding:5px}
+.canal b{display:block;font-weight:600;font-size:14.5px;letter-spacing:-.01em;line-height:1.15}
+.canal small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.16em;color:var(--mudo);margin-top:5px;text-transform:uppercase}
+.canal i{font:500 11px/1 var(--mono);font-style:normal;color:var(--mudo);white-space:nowrap}
+.extra{display:flex;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--fio);font:500 10px/1.3 var(--mono);letter-spacing:.08em;color:var(--mudo);text-transform:uppercase}
+.extra b{color:var(--limao);font-weight:600}
+#lateral-desk .canais{top:668px}
+#lateral-desk .canal{padding:10px 0}#lateral-desk .canal b{font-size:14px}
+
+/* ===== E · imagem lateral mobile (420 x 794) ===== */
+#lateral-mob{width:420px;height:794px}
+#lateral-mob .arte{width:460px;left:-20px;top:-190px}
+#lateral-mob .esc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,7,31,.85) 0,transparent 14%,transparent 46%,rgba(18,7,31,.9) 55%,var(--fundo) 60%)}
+#lateral-mob .topo{position:absolute;left:26px;right:26px;top:26px}
+#lateral-mob h2{position:absolute;left:26px;right:26px;top:430px;font-size:30px}
+#lateral-mob .canais{top:516px;left:26px;right:26px}
+#lateral-mob .canal{padding:9px 0}
+
+/* ===== F/G · rodapé (580 x 340 e 420 x 340) ===== */
+.rodape{background:radial-gradient(120% 90% at 100% 0,#2c1248 0,var(--fundo) 60%)}
+.rodape .txt{position:absolute;left:30px;top:30px;right:30px;display:grid;gap:12px}
+.rodape h2{font-size:31px}
+.rodape .tira{position:absolute;left:0;right:0;top:146px;display:flex;gap:9px;padding:0 30px}
+.rodape .tira figure{flex:1;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#2a1245;box-shadow:0 14px 30px -14px #000;position:relative}
+.rodape .tira img{width:100%;height:100%;object-fit:cover}
+.rodape .tira figure:nth-child(even){transform:translateY(-10px)}
+.rodape .assina{position:absolute;left:30px;right:30px;bottom:20px;display:flex;align-items:center;gap:10px;font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--mudo);text-transform:uppercase}
+.rodape .assina img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.rodape .assina b{color:var(--papel);font-weight:600}
+#rodape-desk{width:580px;height:340px}
+#rodape-mob{width:420px;height:340px}
+#rodape-mob h2{font-size:27px}
+#rodape-mob .tira{padding:0 22px;gap:8px;top:132px}
+#rodape-mob .txt{left:22px;right:22px;top:24px}
+#rodape-mob .assina{left:22px}
+
+/* ===== H/I · selo de garantia (580 x 145 e 420 x 145) ===== */
+.selo{background:transparent}
+.selo .cx{position:absolute;inset:8px;border-radius:18px;background:linear-gradient(100deg,#1d0b31,#140822);box-shadow:inset 0 0 0 1px rgba(212,255,58,.28);display:flex;align-items:center;gap:20px;padding:0 24px}
+.selo .anel{position:relative;width:96px;height:96px;flex:none}
+.selo .anel svg{position:absolute;inset:0}
+.selo .anel .mio{position:absolute;inset:19px;border-radius:50%;background:var(--limao);color:var(--noite);display:grid;place-items:center;text-align:center;line-height:.85}
+.selo .anel .mio b{font-size:27px;font-weight:800;letter-spacing:-.05em;display:block}
+.selo .anel .mio small{font:700 7.5px/1 var(--mono);letter-spacing:.14em}
+.selo h3{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.selo p{font-size:12.5px;line-height:1.35;color:var(--mudo);margin-top:6px}
+#selo-desk{width:580px;height:145px}
+#selo-mob{width:420px;height:145px}
+#selo-mob .cx{gap:14px;padding:0 16px}
+#selo-mob .anel{width:84px;height:84px}
+#selo-mob .anel .mio{inset:16px}
+#selo-mob .anel .mio b{font-size:23px}
+#selo-mob h3{font-size:18px}
+#selo-mob p{font-size:11.5px}
+
+/* ===== J · imagem do link (1200 x 630) ===== */
+#og{width:1200px;height:630px}
+#og .arte{height:720px;top:-60px;left:-330px}
+#og{background:var(--fundo)}
+#og .esc{position:absolute;inset:0;background:linear-gradient(90deg,var(--fundo) 0,rgba(18,7,31,.92) 30%,rgba(18,7,31,.2) 54%,transparent 66%)}
+#og .txt{position:absolute;left:64px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px}
+#og h1{font-size:60px}
+#og .logo-h{height:60px}
+
+/* ===== K · logo do criador (300 x 300, fundo transparente) ===== */
+#logo{width:300px;height:300px;background:transparent;display:grid;place-items:center}
+#logo img{width:236px;height:auto}
+
+/* ===== L · imagem do produto 16:9 (1280 x 720) ===== */
+#produto{width:1280px;height:720px}
+#produto .arte{height:760px;top:-30px;left:-240px}
+#produto .esc{position:absolute;inset:0;background:linear-gradient(90deg,var(--fundo) 0,rgba(18,7,31,.88) 28%,rgba(18,7,31,.1) 50%,transparent 60%)}
+#produto .logo-h{position:absolute;left:84px;top:50%;transform:translateY(-50%);height:150px}
+</style></head><body>
+
+<!-- A -->
+<div class="ab grao" id="banner-tela">
+  <img class="arte" src="arte-larga.jpg" alt="">
+  <div class="txt">
+    <img class="logo-h" src="logos/Studio Machine - Logo Horizontal - Texto Claro.svg" alt="">
+    <h1><span>Uma equipe de criação inteira.</span><span class="apaga">Com o Claude no comando.</span></h1>
+    <span class="rot"><b>4 cursos</b> · 42 aulas · criativo, motion, vídeo e foto</span>
+  </div>
+  <i class="cauda"></i>
+</div>
+
+<!-- B -->
+<div class="ab grao" id="banner-ajuste">
+  <img class="arte" src="arte-larga.jpg" alt=""><i class="esc"></i>
+  <div class="txt">
+    <img class="logo-h" src="logos/Studio Machine - Logo Horizontal - Texto Claro.svg" alt="">
+    <h1><span>Uma equipe de</span><span>criação inteira.</span><span class="apaga">Com o Claude</span><span class="apaga">no comando.</span></h1>
+    <span class="rot"><b>4 cursos</b> · 42 aulas</span>
+  </div>
+</div>
+
+<!-- C -->
+<div class="ab grao" id="banner-mob">
+  <img class="arte" src="arte-alta.jpg" alt=""><i class="esc"></i>
+  <img class="logo-h" src="logos/Studio Machine - Logo Horizontal - Texto Claro.svg" alt="">
+  <h1><span>Uma equipe de criação inteira.</span><span class="apaga">Com o Claude no comando.</span></h1>
+</div>
+
+<!-- D -->
+<div class="ab grao" id="lateral-desk">
+  <img class="arte" src="arte-alta.jpg" alt=""><i class="esc"></i>
+  <div class="topo">
+    <img class="logo-h" src="logos/Studio Machine - Logo Horizontal - Texto Claro.svg" alt="">
+    <h2><span>Quatro canais.</span><span class="apaga">Um estúdio inteiro.</span></h2>
+  </div>
+  <div class="canais">
+    <div class="canal"><img src="logos/cc.webp" alt=""><div><b>Como Criar Criativos</b><small>Canal 01 · criativo · 14 aulas</small></div></div>
+    <div class="canal"><img src="logos/ms.webp" alt=""><div><b>Motion Graphics com o Claude</b><small>Canal 02 · motion · 14 aulas</small></div></div>
+    <div class="canal"><img src="logos/pa.webp" alt=""><div><b>Piloto Automático</b><small>Canal 03 · vídeo · 9 aulas</small></div></div>
+    <div class="canal"><img src="logos/ps.webp" alt=""><div><b>Photo Studio</b><small>Canal 04 · foto · 5 aulas</small></div></div>
+    <div class="extra"><span><b>+</b> Central de Posts</span><span>Atualizações incluídas</span></div>
+  </div>
+</div>
+
+<!-- E -->
+<div class="ab grao" id="lateral-mob">
+  <img class="arte" src="arte-alta.jpg" alt=""><i class="esc"></i>
+  <div class="topo"><span class="rot">O que você leva</span></div>
+  <h2><span>Quatro canais.</span><span class="apaga">Um estúdio inteiro.</span></h2>
+  <div class="canais">
+    <div class="canal"><img src="logos/cc.webp" alt=""><div><b>Como Criar Criativos</b><small>Canal 01 · criativo · 14 aulas</small></div></div>
+    <div class="canal"><img src="logos/ms.webp" alt=""><div><b>Motion Graphics com o Claude</b><small>Canal 02 · motion · 14 aulas</small></div></div>
+    <div class="canal"><img src="logos/pa.webp" alt=""><div><b>Piloto Automático</b><small>Canal 03 · vídeo · 9 aulas</small></div></div>
+    <div class="canal"><img src="logos/ps.webp" alt=""><div><b>Photo Studio</b><small>Canal 04 · foto · 5 aulas</small></div></div>
+    <div class="extra"><span><b>+</b> Central de Posts</span><span>Atualizações incluídas</span></div>
+  </div>
+</div>
+
+<!-- F -->
+<div class="ab grao rodape" id="rodape-desk">
+  <div class="txt"><span class="rot">Feito nas aulas</span><h2><span>O que eu mostro</span><span class="apaga">é o que eu ensino.</span></h2></div>
+  <div class="tira">
+    <figure><img src="pecas/arte-aurea-v2-1.webp" alt=""></figure>
+    <figure><img src="pecas/n-maq1.jpg" alt=""></figure>
+    <figure><img src="pecas/look-3.webp" alt=""></figure>
+    <figure><img src="pecas/arte-imobiliaria-v1-1.webp" alt=""></figure>
+    <figure><img src="pecas/n-mona.jpg" alt=""></figure>
+  </div>
+  <div class="assina"><img src="logos/sobre.webp" alt=""><span><b>Augusto Fonte</b> · designer há mais de 8 anos</span></div>
+</div>
+
+<!-- G -->
+<div class="ab grao rodape" id="rodape-mob">
+  <div class="txt"><span class="rot">Feito nas aulas</span><h2><span>O que eu mostro</span><span class="apaga">é o que eu ensino.</span></h2></div>
+  <div class="tira">
+    <figure><img src="pecas/arte-aurea-v2-1.webp" alt=""></figure>
+    <figure><img src="pecas/n-maq1.jpg" alt=""></figure>
+    <figure><img src="pecas/look-3.webp" alt=""></figure>
+    <figure><img src="pecas/novela-origami.webp" alt=""></figure>
+  </div>
+  <div class="assina"><img src="logos/sobre.webp" alt=""><span><b>Augusto Fonte</b> · designer há +8 anos</span></div>
+</div>
+
+<!-- H -->
+<div class="ab selo" id="selo-desk"><div class="cx">
+  <div class="anel"><svg viewBox="0 0 100 100"><defs><path id="c1" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text font-family="ui-monospace,Menlo,monospace" font-size="8.2" font-weight="700" fill="#D4FF3A"><textPath href="#c1" textLength="252" lengthAdjust="spacing">GARANTIA · 7 DIAS · O RISCO É MEU ·</textPath></text></svg><div class="mio"><div><b>7</b><small>DIAS</small></div></div></div>
+  <div><h3>Garantia de 7 dias</h3><p>Se não for para você, pede o reembolso dentro do prazo e recebe tudo de volta.</p></div>
+</div></div>
+
+<!-- I -->
+<div class="ab selo" id="selo-mob"><div class="cx">
+  <div class="anel"><svg viewBox="0 0 100 100"><defs><path id="c2" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text font-family="ui-monospace,Menlo,monospace" font-size="8.2" font-weight="700" fill="#D4FF3A"><textPath href="#c2" textLength="252" lengthAdjust="spacing">GARANTIA · 7 DIAS · O RISCO É MEU ·</textPath></text></svg><div class="mio"><div><b>7</b><small>DIAS</small></div></div></div>
+  <div><h3>Garantia de 7 dias</h3><p>Se não for para você, pede o reembolso no prazo e recebe tudo de volta.</p></div>
+</div></div>
+
+<!-- J -->
+<div class="ab grao" id="og">
+  <img class="arte" src="arte-larga.jpg" alt=""><i class="esc"></i>
+  <div class="txt">
+    <img class="logo-h" src="logos/Studio Machine - Logo Horizontal - Texto Claro.svg" alt="">
+    <h1><span>Uma equipe de</span><span>criação inteira.</span><span class="apaga">Com o Claude</span><span class="apaga">no comando.</span></h1>
+    <span class="rot"><b>4 cursos</b> · criativo, motion, vídeo e foto</span>
+  </div>
+</div>
+
+<!-- K -->
+<div class="ab" id="logo"><img src="logos/Studio Machine - Logo Empilhado - Texto Claro.svg" alt=""></div>
+
+<div class="ab grao" id="produto"><img class="arte" src="arte-larga.jpg" alt=""><i class="esc"></i><img class="logo-h" src="logos/Studio Machine - Logo Horizontal - Texto Claro.svg" alt=""></div>
+</body></html>

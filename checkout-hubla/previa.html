@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capas do checkout · Studio Machine</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--f:#12071f;--p:#faf5ff;--m:rgba(250,245,255,.6);--l:#D4FF3A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0412;color:var(--p);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:32px 16px 80px}
+.w{max-width:1180px;margin:0 auto}
+h1{font-size:28px;letter-spacing:-.02em}
+h2{font-size:18px;margin:44px 0 6px}
+p.m{color:var(--m);max-width:70ch}
+.sim{margin-top:16px;border-radius:14px;overflow:hidden;background:var(--f);box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.sim img{display:block;max-width:100%}
+.ban{width:100%;height:340px;object-fit:cover}
+.corpo{display:flex;justify-content:center;gap:20px;padding:28px 12px}
+.form{width:520px;display:grid;gap:12px;align-content:start}
+.campo{height:44px;border-radius:8px;background:rgba(255,255,255,.07)}
+.btn{height:50px;border-radius:8px;background:var(--l);color:#1f0c33;font-weight:700;display:grid;place-items:center}
+.lat{width:300px;height:auto}
+.rod{width:100%;height:340px;object-fit:cover;border-radius:8px}
+.tag{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--l)}
+.cel{width:390px;margin:16px auto 0;border-radius:28px;overflow:hidden;background:var(--f);box-shadow:0 0 0 8px #222,0 0 0 9px #444}
+.cel .ban{height:340px}
+.cel .pad{padding:16px;display:grid;gap:12px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.lista figure{background:#160a26;border-radius:12px;padding:12px}
+.lista img{width:100%;height:180px;object-fit:contain;background:repeating-conic-gradient(#222 0 25%,#2a2a2a 0 50%) 0 0/16px 16px;border-radius:6px}
+.lista figcaption{font-size:12.5px;color:var(--m);margin-top:8px}
+.lista a{color:var(--l)}
+</style></head><body><div class="w">
+<span class="tag">Studio Machine · checkout da Hubla</span>
+<h1>Como as capas ficam no checkout</h1>
+<p class="m">Simulação do layout "Banner, lateral e rodapé" com o tema Escuro. As proporções seguem o que o painel da Hubla pede; as cores do formulário são só para ilustrar.</p>
+
+<h2>Computador</h2>
+<p class="m">Banner em "Ajuste ao conteúdo" (Grande), imagem lateral à direita, rodapé e selo embaixo do formulário.</p>
+<div class="sim">
+  <div style="display:flex;justify-content:center;padding-top:20px"><img src="Studio%20Machine%20-%2002%20Banner%20desktop%20(Ajuste%20ao%20conteudo,%20com%20lateral)%20937x340.jpg" alt="" style="width:820px;height:310px;object-fit:cover;border-radius:8px"></div>
+  <div class="corpo">
+    <div class="form">
+      <div class="campo"></div><div class="campo"></div><div class="campo"></div><div class="campo"></div><div class="btn">Comprar agora</div>
+      <img class="rod" src="Studio%20Machine%20-%2006%20Imagem%20de%20rodape%20desktop%20(Grande)%20580x340.jpg" alt="">
+      <img src="Studio%20Machine%20-%2008%20Selo%20de%20garantia%20desktop%20580x145.png" alt="" style="width:100%;max-height:145px;object-fit:contain">
+    </div>
+    <img class="lat" src="Studio%20Machine%20-%2004%20Imagem%20lateral%20desktop%20340x960.jpg" alt="">
+  </div>
+</div>
+
+<h2>Computador, banner em tela cheia</h2>
+<p class="m">Se escolher "Tela cheia", use a capa 01. Ela foi feita com o conteúdo no centro, para funcionar em telas de 1280 a 1920 de largura.</p>
+<div class="sim"><img class="ban" src="Studio%20Machine%20-%2001%20Banner%20desktop%20(Tela%20cheia,%20Grande)%201920x340.jpg" alt=""></div>
+
+<h2>Celular</h2>
+<div class="cel">
+  <img class="ban" src="Studio%20Machine%20-%2003%20Banner%20mobile%20430x340.jpg" alt="">
+  <div class="pad">
+    <img src="Studio%20Machine%20-%2005%20Imagem%20lateral%20mobile%20420x794.jpg" alt="" style="width:100%;max-height:794px;object-fit:cover;border-radius:8px">
+    <div class="campo"></div><div class="campo"></div><div class="campo"></div><div class="btn">Comprar agora</div>
+    <img src="Studio%20Machine%20-%2007%20Imagem%20de%20rodape%20mobile%20(Grande)%20420x340.jpg" alt="" style="width:100%;height:340px;object-fit:cover;border-radius:8px">
+    <img src="Studio%20Machine%20-%2009%20Selo%20de%20garantia%20mobile%20420x145.png" alt="" style="width:100%">
+  </div>
+</div>
+
+<h2>Todos os arquivos</h2>
+<div class="lista" id="lista"></div>
+</div>
+<script>
+const A=['01 Banner desktop (Tela cheia, Grande) 1920x340.jpg','02 Banner desktop (Ajuste ao conteudo, com lateral) 937x340.jpg','03 Banner mobile 430x340.jpg','04 Imagem lateral desktop 340x960.jpg','05 Imagem lateral mobile 420x794.jpg','06 Imagem de rodape desktop (Grande) 580x340.jpg','07 Imagem de rodape mobile (Grande) 420x340.jpg','08 Selo de garantia desktop 580x145.png','09 Selo de garantia mobile 420x145.png','10 Imagem da previa do link 1200x630.jpg','11 Logo do criador 300x300.png','12 Imagem do produto 1280x720.jpg','13 Imagem do produto quadrada 1080x1080.jpg'];
+document.getElementById('lista').innerHTML=A.map(n=>{const u=encodeURI('Studio Machine - '+n);return '<figure><img src="'+u+'" alt="" loading="lazy"><figcaption>'+n+' · <a href="'+u+'" download>baixar</a></figcaption></figure>'}).join('');
+</script>
+</body></html>
